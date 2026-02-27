@@ -1,0 +1,4 @@
+0 */6 * * * cd /path/to/onchain-radar && python -m src.main discover >> logs/discover.log 2>&1
+15 */2 * * * cd /path/to/onchain-radar && python -m src.main monitor >> logs/monitor.log 2>&1
+0 3 * * * cd /path/to/onchain-radar && python -m src.main maintain >> logs/maintain.log 2>&1
+0 8 * * * cd /path/to/onchain-radar && python -m src.main credit-report >> logs/credits.log 2>&1

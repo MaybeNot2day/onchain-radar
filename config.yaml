@@ -1,0 +1,70 @@
+chains:
+  - solana
+  - base
+
+discovery:
+  solana_rpc_ws: "wss://api.mainnet-beta.solana.com"
+  solana_rpc_http: "https://api.mainnet-beta.solana.com"
+  base_rpc_ws: "wss://base-mainnet.g.alchemy.com/v2/YOUR_KEY"
+  base_rpc_http: "https://base-mainnet.g.alchemy.com/v2/YOUR_KEY"
+  base_factory_addresses:
+    - "0x33128a8fC17869897dcE68Ed026d694621f6FDfD"
+  nansen_scan_interval_hours: 1
+  nansen_max_token_age_days: 7
+  nansen_only_smart_money: false
+  nansen_page_size: 200
+  nansen_max_candidates_per_scan: 40
+  target_market_cap_usd: 400000
+  market_cap_band_pct: 0.5
+  min_discovery_liquidity_usd: 50000
+  min_discovery_volume_24h_usd: 100000
+  bankr_enabled: false
+  flaunch_enabled: false
+  launch_api_bootstrap_lookback_hours: 24
+  flaunch_limit: 1000
+
+filters:
+  min_liquidity_usd: 5000
+  allowed_pairs:
+    solana: ["So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"]
+    base: ["0x4200000000000000000000000000000000000006", "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"]
+  reject_deployers: []
+  solana_require_mint_revoked: true
+  solana_require_freeze_revoked: true
+
+monitoring:
+  check_interval_hours: 2
+  hot_tier_max_age_hours: 48
+  warm_tier_max_age_days: 7
+  max_hot_tokens: 20
+  max_warm_tokens: 20
+  monitor_fdv_target_usd: 400000
+  monitor_fdv_band_pct: 0.5
+  min_monitor_liquidity_usd: 50000
+  selection_oversample_factor: 5
+  unknown_metrics_bootstrap_hot: 5
+
+anomalies:
+  volume_spike_multiplier: 3.0
+  holder_growth_pct_24h: 100
+  min_holders_for_alert: 50
+  smart_money_min_buyers: 1
+  min_volume_delta_usd: 50000
+  min_liquidity_for_alert_usd: 25000
+
+credits:
+  monthly_budget: 11000
+  daily_budget_soft_limit: 350
+  alert_on_80pct_usage: true
+
+alerts:
+  max_alerts_per_token_per_day: 3
+  cooldown_minutes: 60
+  claude_model: "claude-sonnet-4-20250514"
+  high_liquidity_usd: 50000
+  min_confidence_score_for_send: 3
+  require_volume_or_smart_money: true
+  require_positive_fdv: true
+
+telegram:
+  enabled: true
